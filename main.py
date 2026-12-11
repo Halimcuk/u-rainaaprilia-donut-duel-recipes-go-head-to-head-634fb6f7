@@ -1,43 +1,31 @@
 #!/usr/bin/env python3
-"""Donut Duel entry: writes one complete glazed yeast ring donut recipe.
+"""Brown-butter vanilla yeast donuts (makes 12): writes one recipe to /output/entry.txt.
 
-The program writes the recipe to /output/entry.txt on every run. The text is
-hardcoded, so the output is identical on every run: no randomness, no network,
-no clock reads.
-"""
+Deterministic: the same recipe text is written on every run."""
 
 import os
-import shutil
 
-RECIPE = """Classic Glazed Yeast Ring Donuts (makes 12)
+OUTPUT_DIR = os.environ.get("OUTPUT_DIR", "/output")
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
-Dough: 500g bread flour, 60g caster sugar, 7g instant yeast, 8g fine salt, 2 eggs (100g), 180ml warm milk (40°C), 60g soft unsalted butter, 1 tsp vanilla extract.
-Glaze: 150g icing sugar, 3 tbsp milk, 1/2 tsp vanilla extract, pinch of salt.
+RECIPE = """Brown-Butter Vanilla Yeast Donuts (makes 12)
 
-1. Mix flour, sugar, yeast and salt in a large bowl. Add eggs, milk and vanilla; knead 8 min until smooth and elastic.
-2. Work in the butter a little at a time; knead 5 min more until glossy. Cover and rise 60 min at 24°C until doubled in size.
-3. Roll the dough 1cm thick. Cut 12 rings with an 8cm cutter and a 3cm hole cutter; re-roll the scraps once. Rest 30 min until puffy.
-4. Heat neutral oil to 180°C in a deep pan. Fry 3 donuts at a time, 60 sec per side, until deep golden. Drain on a wire rack for 5 min.
-5. Whisk the glaze ingredients until smooth and runny. Dip the top of each warm donut, let the excess drip off, and set 10 min until the glaze firms. Best eaten the same day."""
+Dough: 500 g bread flour, 60 g sugar, 7 g instant yeast, 8 g salt, 250 ml warm milk (40C), 1 egg, 60 g brown butter, 1 tsp vanilla extract, 1/4 tsp nutmeg.
 
-OUTPUT_DIR = "/output"
-OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
+1. Melt butter until nutty and brown; cool 5 min. Whisk flour, sugar, yeast, salt and nutmeg.
+2. Add milk, egg, vanilla and butter; knead 8 min until smooth and elastic.
+3. Cover; rise 60 min until doubled in size.
+4. Roll 1 cm thick; cut 12 rings (8 cm, 3 cm hole). Rest 30 min until puffy.
+5. Fry in 5 cm oil at 175C, 75 sec per side, until deep golden. Drain 2 min on a rack.
+
+Glaze: 120 g icing sugar, 30 g brown butter, 30 ml milk, 1/2 tsp vanilla. Whisk smooth; dip warm donuts and let set 10 min.
+"""
 
 
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    # Clear the output directory's contents one entry at a time. Never
-    # remove /output itself: the grader mounts it as a volume, and removing
-    # a mount point fails the run.
-    for name in os.listdir(OUTPUT_DIR):
-        path = os.path.join(OUTPUT_DIR, name)
-        if os.path.isdir(path) and not os.path.islink(path):
-            shutil.rmtree(path)
-        else:
-            os.remove(path)
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(RECIPE)
-    print("Wrote /output/entry.txt")
 
 
 if __name__ == "__main__":
